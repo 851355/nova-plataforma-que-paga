@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso VIP | Nova Casa de 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --gold: #c5a059;
+            --gold-light: #e2c285;
+            --text: #ffffff;
+            --text-dim: #999999;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-rendering: optimizeLegibility;
+            overflow: hidden;
+        }
+
+        /* --- EFEITO DE NEVE BRANCA ❄️ --- */
+        .snow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .snow-layer {
+            position: absolute;
+            top: -100%; bottom: -100%; left: 0; right: 0;
+            background-image: 
+                radial-gradient(3px 3px at 20% 30%, #fff 50%, transparent),
+                radial-gradient(3px 3px at 40% 70%, #fff 50%, transparent),
+                radial-gradient(3px 3px at 60% 10%, #fff 50%, transparent),
+                radial-gradient(4px 4px at 80% 50%, #fff 50%, transparent),
+                radial-gradient(3px 3px at 10% 90%, #fff 50%, transparent),
+                radial-gradient(4px 4px at 35% 15%, #fff 50%, transparent),
+                radial-gradient(3px 3px at 75% 85%, #fff 50%, transparent);
+            background-size: 500px 500px;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .layer-1 { animation-duration: 15s; opacity: 0.8; }
+        .layer-2 { animation-duration: 10s; background-size: 400px 400px; opacity: 0.6; filter: blur(1px); }
+        .layer-3 { animation-duration: 20s; background-size: 600px 600px; opacity: 0.4; filter: blur(2px); }
+
+        @keyframes fall {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(500px); }
+        }
+        /* --------------------------------- */
+
+        .wrapper {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 24px;
+            border: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 8vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+
+        .highlight {
+            color: var(--gold);
+            display: block;
+            font-style: italic;
+        }
+
+        .info-section {
+            margin-bottom: 45px;
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 30px 0;
+        }
+
+        .info-row {
+            margin-bottom: 15px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+        }
+
+        .info-row b {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* --- BOTÃO COM BORDAS CURVAS E PULSO --- */
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold);
+            color: #000;
+            text-decoration: none;
+            padding: 22px 55px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px; /* Bordas Curvas */
+            position: relative;
+            box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4);
+            animation: pulsingButton 2s infinite ease-in-out; /* Animação de Pulso */
+            z-index: 2;
+        }
+
+        /* Animação que combina escala e sombra */
+        @keyframes pulsingButton {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
+            }
+            50% {
+                transform: scale(1.05); /* Cresce ligeiramente */
+                box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); /* Sombra expande e desaparece */
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+            }
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            animation: none; /* Para o pulso ao passar o rato */
+            transform: scale(1.05);
+        }
+        /* ----------------------------------------- */
+
+        .timer-container {
+            margin-top: 60px;
+        }
+
+        .progress-line {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0; top: 0; height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width 1s linear;
+        }
+
+        .status-text {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-dim);
+        }
+
+        #timer { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<div class="snow-container">
+    <div class="snow-layer layer-1"></div>
+    <div class="snow-layer layer-2"></div>
+    <div class="snow-layer layer-3"></div>
+</div>
+
+<div class="wrapper">
+    <h1>Bem Vindo a <span class="highlight">Nova Casa de 2026</span></h1>
+
+    <div class="info-section">
+        <div class="info-row">1. Realize o seu <b>Registo Oficial</b>.</div>
+        <div class="info-row">2. Efetue o seu <b>Primeiro Depósito</b>.</div>
+        <div class="info-row">3. Ative os seus <b>Bónus de Boas-Vindas</b>.</div>
+    </div>
+
+    <a href="https://www.megagamelive.com/affiliates/?btag=2531658" class="btn-gold">
+        Registar Agora
+    </a>
+
+    <div class="timer-container">
+        <div class="progress-line">
+            <div class="progress-fill" id="fill"></div>
+        </div>
+        <div class="status-text">
+            Redirecionamento Seguro em <span id="timer">20</span>s
+        </div>
+    </div>
+</div>
+
+<script>
+    const link = "https://www.megagamelive.com/affiliates/?btag=2531658";
+    let timeLeft = 20;
+    const fill = document.getElementById('fill');
+    const timerText = document.getElementById('timer');
+
+    const interval = setInterval(() => {
+        timeLeft--;
+        timerText.innerText = timeLeft;
+        
+        let percent = ((20 - timeLeft) / 20) * 100;
+        fill.style.width = percent + "%";
+
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            window.location.href = link;
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
